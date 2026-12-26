@@ -1,0 +1,22 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --text: #1d2126; --soft: #59616b; --line: #cfd4da; --accent: #b84a17; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1f2327; --text: #eef0f2; --soft: #aab2bb; --line: #4a525b; --accent: #f08a55; --on-accent: #1f1208; }
+}
+* { box-sizing: border-box; }
+body { width: 280px; margin: 0; padding: 14px; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+p { margin: 10px 0 0; overflow-wrap: anywhere; }
+button, input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+button { background: transparent; color: var(--text); cursor: pointer; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#toggle { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+#toggle.on { background: transparent; color: var(--text); border-color: var(--line); }
+#toggle:disabled { opacity: .5; cursor: default; }
+#title { font-weight: 600; }
+#resync { margin-top: 10px; }
+details { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; color: var(--soft); }
+label { display: block; margin: 10px 0 4px; }
+form button { margin-top: 12px; }

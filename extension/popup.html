@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CyTube VLC Sync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <button id="toggle" type="button" disabled>Sync this room</button>
+    <p id="title" hidden></p>
+    <p id="message" role="status"></p>
+    <button id="resync" type="button" hidden>Resync</button>
+  </main>
+  <details id="settings">
+    <summary>VLC settings</summary>
+    <form id="form">
+      <label for="password">Lua HTTP password</label>
+      <input id="password" type="password" autocomplete="off" required>
+      <label for="port">Port</label>
+      <input id="port" type="number" min="1" max="65535" value="8080" required>
+      <button type="submit">Save and test</button>
+      <p id="saved" role="status"></p>
+    </form>
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>
