@@ -1,5 +1,5 @@
 "use strict";
-/* global makeRoom, roomJumped, newMemory, decide */
+/* global BUMPER, makeRoom, roomJumped, newMemory, decide */
 
 let tabId = null; // the CyTube tab being followed, or null when off
 let room = null;
@@ -88,6 +88,9 @@ async function start(id) {
 
 function stop() {
   if (tabId !== null) setPlayerOff(tabId, false);
+  // Don't leave the bumper looping with nothing to end it.
+  if (memory.url === BUMPER) vlc({ command: "pl_stop" }).catch(() => {});
+  memory = newMemory();
   tabId = null;
   room = null;
   setStatus("off", "Off.");

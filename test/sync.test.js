@@ -2,7 +2,7 @@
 // Run with: node --test
 const test = require("node:test");
 const assert = require("node:assert");
-const { mediaUrl, makeRoom, newMemory, decide, roomJumped } = require("../extension/sync.js");
+const { BUMPER, mediaUrl, makeRoom, newMemory, decide, roomJumped } = require("../extension/sync.js");
 
 const URL_A = "https://example.com/a.mp4";
 const T = 1e9;
@@ -68,11 +68,14 @@ test("a stopped VLC is not restarted in a loop", () => {
   assert.deepEqual([plan.level, plan.commands], ["warn", []]);
 });
 
-test("moving on to an embed stops VLC once", () => {
+test("an embed loops the bumper once, until the next file", () => {
   const embed = room({}, { type: "yt", id: "abc" });
   const memory = loaded();
-  assert.deepEqual(names(decide(embed, vlc(), memory, T)), ["pl_stop"]);
+  const [command] = decide(embed, vlc(), memory, T).commands;
+  assert.deepEqual([command.command, command.input], ["in_play", BUMPER]);
+  assert.match(command.option, /^input-repeat=/);
   assert.deepEqual(names(decide(embed, vlc(), memory, T)), []);
+  assert.deepEqual(decide(room(), vlc(), memory, T).commands, [{ command: "in_play", input: URL_A }]);
 });
 
 test("live streams are never moved", () => {

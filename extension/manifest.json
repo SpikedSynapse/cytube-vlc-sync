@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "CyTube VLC Sync",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Keeps VLC in sync with a CyTube room.",
   "homepage_url": "https://github.com/SpikedSynapse/cytube-vlc-sync",
   "browser_specific_settings": {

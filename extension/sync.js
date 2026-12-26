@@ -6,6 +6,8 @@ const LOAD_GRACE = 10000; // ms VLC gets to open a video
 const SEEK_WAIT = 4000; // ms to let VLC settle after a jump
 const SEEK_WAIT_MAX = 30000;
 const ROOM_LOST = 30000; // ms without news from the room
+// Shown in VLC while the room plays something VLC can't.
+const BUMPER = "https://raw.githubusercontent.com/SpikedSynapse/cytube-vlc-sync/main/media/bumper.mp4";
 
 /** The link VLC can open for a CyTube item, or null if there isn't one. */
 function mediaUrl(media) {
@@ -67,11 +69,11 @@ function decide(room, vlc, memory, now) {
     return result("wait", "Waiting for the room. If this stays, refresh the CyTube page.", [], false);
   }
   if (!room.url) {
-    const wasLoaded = memory.url !== null;
-    memory.url = null;
+    const showing = memory.url === BUMPER; // already looping from the last item
+    memory.url = BUMPER;
     memory.fresh = false;
     return result("warn", "This one isn't a direct file link, so it plays in the browser.",
-      wasLoaded ? [{ command: "pl_stop" }] : [], false);
+      showing ? [] : [{ command: "in_play", input: BUMPER, option: "input-repeat=65535" }], false);
   }
 
   const time = roomTime(room.update, now);
@@ -129,5 +131,5 @@ function decide(room, vlc, memory, now) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { mediaUrl, makeRoom, roomTime, roomJumped, newMemory, decide };
+  module.exports = { BUMPER, mediaUrl, makeRoom, roomTime, roomJumped, newMemory, decide };
 }

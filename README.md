@@ -4,7 +4,7 @@ Firefox extension that keeps VLC in sync with a CyTube room.
 
 Some videos play silently, or not at all, in the browser. VLC can usually play them. The idea is to watch in VLC while the CyTube chat stays open in Firefox.
 
-**Status: first test version (0.1.1).** It works in automated tests with Firefox and VLC 3 on Linux, using a stand-in room. It still needs testing in real rooms.
+**Status: first test version (0.1.2).** It works in automated tests with Firefox and VLC 3 on Linux, using a stand-in room. It still needs testing in real rooms.
 
 ## What it does
 
@@ -12,6 +12,7 @@ Some videos play silently, or not at all, in the browser. VLC can usually play t
 - Plays and pauses VLC along with the room
 - Jumps VLC back in line if it drifts more than two seconds
 - Turns the video on the CyTube page off while VLC is playing it, and back on for YouTube and other embeds
+- Loops a short "watch in browser" bumper in VLC while one of those is on. It loads from this repo
 
 It only works for direct file links, not embeds like YouTube, and only for rooms on cytu.be. It never sends anything to the room, so it can't affect what other people see.
 
