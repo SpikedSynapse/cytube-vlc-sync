@@ -4,13 +4,14 @@ Firefox extension that keeps VLC in sync with a CyTube room.
 
 Some videos play silently, or not at all, in the browser. VLC can usually play them. The idea is to watch in VLC while the CyTube chat stays open in Firefox.
 
-**Status: first test version (0.1.0).** It works in automated tests with Firefox and VLC 3 on Linux, using a stand-in room. It still needs testing in real rooms.
+**Status: first test version (0.1.1).** It works in automated tests with Firefox and VLC 3 on Linux, using a stand-in room. It still needs testing in real rooms.
 
 ## What it does
 
 - Loads the video in VLC when the room changes video
 - Plays and pauses VLC along with the room
 - Jumps VLC back in line if it drifts more than two seconds
+- Turns the video on the CyTube page off while VLC is playing it, and back on for YouTube and other embeds
 
 It only works for direct file links, not embeds like YouTube, and only for rooms on cytu.be. It never sends anything to the room, so it can't affect what other people see.
 
@@ -54,7 +55,10 @@ Firefox removes temporary add-ons when it closes, so repeat steps 2 to 4 next ti
 1. Open VLC.
 2. Open your CyTube room in Firefox. If it was already open, refresh the page.
 3. Click the extension, then **Sync this room**.
-4. If you hear the video twice, choose **Layout > Remove Video** on the CyTube page. The chat stays.
+
+The video on the page is replaced by "Playing in VLC". It comes back when VLC can't play the current item, when VLC is closed, and when you stop syncing. Don't use CyTube's own **Remove Video** button, because then it can't come back until you refresh.
+
+If you are the room's leader, the video on the page stays on, because your player sets the time for everyone. Mute it if you hear it twice.
 
 While syncing, the room is in charge: if you pause or skip in VLC, it goes back to where the room is. Click **Stop syncing** to take over.
 

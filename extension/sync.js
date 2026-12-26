@@ -56,20 +56,22 @@ function roomJumped(before, after) {
 
 /**
  * Compare the room with VLC's status and pick the commands to send.
- * Updates memory, and returns { commands, level, message }.
+ * Updates memory, and returns { commands, level, message, inVlc }.
+ * inVlc is false when this video has to be watched in the browser.
  */
 function decide(room, vlc, memory, now) {
-  const result = (level, message, commands = []) => ({ level, message, commands });
+  const result = (level, message, commands = [], inVlc = true) =>
+    ({ level, message, commands, inVlc });
 
   if (!room) {
-    return result("wait", "Waiting for the room. If this stays, refresh the CyTube page.");
+    return result("wait", "Waiting for the room. If this stays, refresh the CyTube page.", [], false);
   }
   if (!room.url) {
     const wasLoaded = memory.url !== null;
     memory.url = null;
     memory.fresh = false;
-    return result("warn", "This one isn't a direct file link, so watch it in the browser.",
-      wasLoaded ? [{ command: "pl_stop" }] : []);
+    return result("warn", "This one isn't a direct file link, so it plays in the browser.",
+      wasLoaded ? [{ command: "pl_stop" }] : [], false);
   }
 
   const time = roomTime(room.update, now);
@@ -93,7 +95,7 @@ function decide(room, vlc, memory, now) {
   if (vlc.state === "stopped") {
     if (ended) return result("wait", "Waiting for the next video.");
     if (opening) return result("wait", "Opening the video in VLC.");
-    return result("warn", "VLC stopped, or couldn't open this video. Press Resync to try again.");
+    return result("warn", "VLC stopped, or couldn't open this video. Press Resync to try again.", [], false);
   }
   if (!room.live && !(vlc.length > 0) && opening) {
     return result("wait", "Opening the video in VLC.");

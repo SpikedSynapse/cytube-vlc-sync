@@ -6,6 +6,7 @@ let room = null;
 let memory = newMemory();
 let status = { level: "off", message: "Off." };
 let busy = false;
+let failures = 0; // VLC checks failed in a row
 
 class VlcError extends Error {}
 
@@ -43,6 +44,11 @@ function setStatus(level, message) {
   });
 }
 
+/** Turn CyTube's own player off or on. Repeated each tick, so a page refresh is fine. */
+function setPlayerOff(id, off) {
+  browser.tabs.sendMessage(id, { type: "player", off }).catch(() => {});
+}
+
 async function tick() {
   if (tabId === null || busy) return;
   busy = true;
@@ -51,13 +57,18 @@ async function tick() {
     const now = await vlc();
     if (tabId !== following) return;
     const plan = decide(room, now, memory, Date.now());
+    failures = 0;
     setStatus(plan.level, plan.message);
+    setPlayerOff(following, plan.inVlc);
     for (const command of plan.commands) {
       if (tabId !== following) return;
       await vlc(command);
     }
   } catch (e) {
     if (tabId === following) {
+      failures += 1;
+      // One missed answer is a hiccup. After that, give the video back.
+      if (failures >= 3) setPlayerOff(following, false);
       setStatus("error", e instanceof VlcError ? e.message : "Something went wrong: " + e.message);
     }
   } finally {
@@ -69,12 +80,14 @@ async function start(id) {
   const now = await browser.tabs.sendMessage(id, { type: "getRoom" });
   room = now.media ? makeRoom(now.media, now.update) : null;
   memory = newMemory();
+  failures = 0;
   tabId = id;
   setStatus("wait", "Connecting to VLC.");
   await tick();
 }
 
 function stop() {
+  if (tabId !== null) setPlayerOff(tabId, false);
   tabId = null;
   room = null;
   setStatus("off", "Off.");

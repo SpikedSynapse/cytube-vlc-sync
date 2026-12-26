@@ -89,3 +89,10 @@ test("a jump by the room is noticed", () => {
   assert.equal(roomJumped(before, { currentTime: 105, paused: false, at: T + 5000 }), false);
   assert.equal(roomJumped(before, { currentTime: 300, paused: false, at: T + 5000 }), true);
 });
+
+test("the browser player is only off while VLC has the video", () => {
+  assert.equal(decide(room(), vlc(), loaded(), T).inVlc, true);
+  assert.equal(decide(null, vlc(), loaded(), T).inVlc, false);
+  assert.equal(decide(room({}, { type: "yt", id: "abc" }), vlc(), loaded(), T).inVlc, false);
+  assert.equal(decide(room(), vlc({ state: "stopped" }), loaded(), T).inVlc, false);
+});
