@@ -35,3 +35,7 @@ This turns on VLC's built-in web remote, which the extension will use to control
 4. Press pause on that page. The video in VLC should pause.
 
 **Firefox says "Unable to connect"?** Check that VLC is open and **Web** is still ticked (step 4), then restart VLC.
+
+## License
+
+[MIT](LICENSE)
