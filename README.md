@@ -68,9 +68,6 @@ If VLC stops or a video won't open, click **Resync** in the extension.
 
 The password is stored in Firefox on your computer, unencrypted. It is only sent to VLC on the same computer.
 
-## Run the tests
-
-`node --test`
 
 ## License
 
