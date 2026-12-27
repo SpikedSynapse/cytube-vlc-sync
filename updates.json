@@ -1,7 +1,12 @@
 {
   "addons": {
     "cytube-vlc-sync@spikedsynapse": {
-      "updates": []
+      "updates": [
+        {
+          "version": "0.1.3",
+          "update_link": "https://github.com/SpikedSynapse/cytube-vlc-sync/releases/download/v0.1.3/cytube-vlc-sync-0.1.3.xpi"
+        }
+      ]
     }
   }
 }

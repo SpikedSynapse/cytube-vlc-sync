@@ -4,7 +4,9 @@ Firefox extension that keeps VLC in sync with a CyTube room.
 
 Some videos play silently, or not at all, in the browser. VLC can usually play them. The idea is to watch in VLC while the CyTube chat stays open in Firefox.
 
-**Status: first test version (0.1.3).** It works in automated tests with Firefox and VLC 3 on Linux, using a stand-in room. It still needs testing in real rooms.
+**[Download the latest version](https://github.com/SpikedSynapse/cytube-vlc-sync/releases/latest)**. Set up VLC first, using the steps below.
+
+**Status: early version.** It has only been used on Linux Mint so far. If something breaks, please [open an issue](https://github.com/SpikedSynapse/cytube-vlc-sync/issues).
 
 ## What it does
 
@@ -18,7 +20,7 @@ It only works for direct file links, not embeds like YouTube, and only for rooms
 
 ## Set up VLC
 
-This turns on VLC's built-in web remote, which the extension will use to control it. Tested on Linux Mint.
+This turns on VLC's built-in web remote, which the extension uses to control it. You only do this once.
 
 1. In VLC, go to **Tools > Preferences**.
 2. At the bottom left, under **Show settings**, choose **All**.
@@ -42,14 +44,13 @@ This turns on VLC's built-in web remote, which the extension will use to control
 
 Do the VLC setup first.
 
-1. On the GitHub page, click **Code > Download ZIP**, then unzip it.
-2. In Firefox, go to `about:debugging#/runtime/this-firefox`.
-3. Click **Load Temporary Add-on**.
-4. Open the `extension` folder and choose `manifest.json`.
-5. Click the puzzle piece in the Firefox toolbar, then **CyTube VLC Sync**.
-6. Type your Lua HTTP password and click **Save and test**. It should say "Connected to VLC."
+1. In Firefox, open the [latest release](https://github.com/SpikedSynapse/cytube-vlc-sync/releases/latest).
+2. Under **Assets**, click the file ending in `.xpi`.
+3. If Firefox asks whether to allow the install, choose to continue, then click **Add**.
+4. Click the puzzle piece in the Firefox toolbar, then **CyTube VLC Sync**.
+5. Type your Lua HTTP password and click **Save and test**. It should say "Connected to VLC."
 
-Firefox removes temporary add-ons when it closes, so repeat steps 2 to 4 next time. Your password may need typing again too. A permanent install needs Mozilla to sign the extension, which hasn't been done yet.
+It stays installed, and Firefox updates it automatically.
 
 ## Use it
 
